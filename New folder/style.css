@@ -1,0 +1,213 @@
+:root{
+  --accent:#074290;
+  --muted:#060f22f6;
+  --bg:#f7faf7;
+  --card:#e5dbf7;
+  --radius:10px;
+  --max-width:1100px;
+  --gap:16px;
+  font-family: "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+/* Reset and base */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:ver(--bg);
+  color:#08031d;
+  line-height:1.45;
+}
+
+/* Header */
+.site-header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:var(--gap);
+  padding:14px 20px;
+  background:linear-gradient(90deg,var(--card),#bcbafe);
+  position:sticky;
+  top:0;
+  z-index:10;
+  box-shadow:0 2px 6px rgba(13, 4, 56, 0.06);
+}
+
+/* Brand: logo + text */
+.brand{display:flex;align-items:center;gap:14px}
+.brand-logo{
+  width:72px;
+  height:72px;
+  object-fit:contain;
+  border-radius:8px;
+  box-shadow:0 4px 12px rgba(2,6,23,0.06);
+  background:#fff;
+}
+
+/* School name styling: bigger and bolder */
+.brand-text{display:flex;flex-direction:column;line-height:1}
+.school-name{
+  font-size:26px;
+  font-weight:900;
+  letter-spacing:0.6px;
+  color:var(--accent);
+  text-transform:uppercase;
+}
+.school-tag{
+  font-size:12px;
+  color:var(--muted);
+  margin-top:4px;
+}
+
+/* Navigation */
+.main-nav{display:flex;gap:10px}
+.nav-btn{
+  background:transparent;
+  border:2px solid transparent;
+  padding:8px 14px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:700;
+  color:var(--accent);
+  transition:all .18s ease;
+}
+.nav-btn:hover{background:rgba(11,110,79,0.06); transform:translateY(-1px)}
+.nav-btn:focus{outline:3px solid rgba(11,110,79,0.12); outline-offset:2px}
+
+/* Top display */
+.top-display{
+  max-width:var(--max-width);
+  margin:28px auto;
+  padding:28px;
+  background:var(--card);
+  border-radius:var(--radius);
+  box-shadow:0 6px 18px rgba(11,110,79,0.04);
+}
+.welcome-title{
+  margin:0;
+  font-size:28px;
+  font-weight:800;
+  color:#0b3f2e;
+}
+.top-display .lead{color:var(--muted); margin-top:8px}
+
+/* Content block */
+.content-block{max-width:var(--max-width); margin:18px auto; padding:18px; background:var(--card); border-radius:10px; box-shadow:0 6px 18px rgba(2,6,23,0.03)}
+.content-block h2{margin-top:0; color:var(--accent)}
+
+/* Gallery grid */
+.gallery-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:12px;
+  margin-top:12px;
+}
+.gallery-grid img{
+  width:100%;
+  height:150px;
+  object-fit:cover;
+  border-radius:8px;
+  cursor:pointer;
+  transition:transform .18s ease, box-shadow .18s ease;
+  box-shadow:0 4px 10px rgba(2,6,23,0.04);
+}
+.gallery-grid img:hover{transform:translateY(-6px); box-shadow:0 10px 24px rgba(2,6,23,0.08)}
+
+/* Lightbox */
+.lightbox{
+  position:fixed;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:rgba(0,0,0,0.7);
+  padding:20px;
+  gap:12px;
+  z-index:100;
+  visibility:hidden;
+  opacity:0;
+  transition:opacity .18s ease, visibility .18s;
+}
+.lightbox img{max-width:90%; max-height:80%; border-radius:8px; box-shadow:0 12px 40px rgba(0,0,0,0.6)}
+.lightbox-close{
+  position:absolute;
+  top:18px;
+  right:18px;
+  background:transparent;
+  color:#fff;
+  border:0;
+  font-size:28px;
+  cursor:pointer;
+  padding:6px 10px;
+}
+.lightbox-caption{color:#fff; margin-top:8px; text-align:center}
+.lightbox[aria-hidden="false"]{visibility:visible; opacity:1}
+
+/* Footer */
+.site-footer{
+  margin-top:auto;
+  background:linear-gradient(180deg,#f1f7f4,var(--card));
+  padding:18px 20px;
+  border-top:1px solid rgba(11,110,79,0.06);
+}
+.footer-inner{
+  max-width:var(--max-width);
+  margin:0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.footer-contact a{color:var(--accent); text-decoration:none}
+.footer-copy{color:var(--muted); font-size:14px}
+.sep{margin:0 10px; color:var(--muted)}
+
+/* Responsive */
+@media (max-width:720px){
+  .brand-logo{width:56px;height:56px}
+  .school-name{font-size:18px}
+  .welcome-title{font-size:20px}
+  .gallery-grid img{height:120px}
+  .main-nav{gap:6px}
+}
+/* Faint background for the top display only */
+.top-display {
+  position: relative;
+  overflow: hidden;
+  background-color: rgba(255,255,255,0.88); /* keeps text readable */
+}
+
+/* image layer inside top-display */
+.top-display::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("logo.jpg");
+  background-size: center;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.12; /* adjust as needed */
+  z-index: 0;
+  pointer-events: none;
+  filter: grayscale(6%) blur(0.6px);
+}
+
+/* ensure text sits above the image */
+.top-display > * {
+  position: relative;
+  z-index: 1;
+}
+/* main background */
+.top-display::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("logo.jpg");
+  background-size: center;
+  background-position: center;
+  background-repeat: no-repeat;
+  opacity: 0.12; /* adjust as needed */
+  z-index: 0;
+  pointer-events: none;
+  filter: grayscale(6%) blur(0.6px);
